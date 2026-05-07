@@ -1,0 +1,282 @@
+/*
+ * layout.css
+ * The Cave of All Things
+ * Grid systems, spacing rules, structural layout, and mobile-first responsive design.
+ * All layout is mobile-first; desktop styles added via min-width media queries.
+ */
+
+/* ─── CONTAINERS ─────────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container--narrow {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container--wide {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* ─── SECTION SPACING ────────────────────────────────────────────────────── */
+.section {
+  padding: var(--space-16) 0;
+}
+
+.section--lg {
+  padding: var(--space-24) 0;
+}
+
+.section--xl {
+  padding: var(--space-32) 0;
+}
+
+/* ─── FLEX UTILITIES ─────────────────────────────────────────────────────── */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+.flex-wrap { flex-wrap: wrap; }
+
+/* ─── GRID UTILITIES ─────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.grid-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ─── READER LAYOUT ──────────────────────────────────────────────────────── */
+.reader-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+.reader-sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  left: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+  display: none;
+  flex-direction: column;
+  background: rgba(26, 15, 0, 0.05);
+  border-right: 1px solid var(--color-gold-dim);
+  transition: background var(--transition-theme), border-color var(--transition-theme);
+  z-index: var(--z-raised);
+}
+
+body.cave-mode .reader-sidebar {
+  background: rgba(0, 229, 255, 0.03);
+  border-right-color: var(--color-tech-dim);
+}
+
+.reader-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-content {
+  max-width: var(--max-prose);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-24);
+}
+
+@media (min-width: 900px) {
+  .reader-sidebar {
+    display: flex;
+  }
+}
+
+/* ─── CHAPTERS LAYOUT ────────────────────────────────────────────────────── */
+.chapters-hero {
+  min-height: 30vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-6);
+}
+
+.chapters-timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space-6) var(--space-24);
+}
+
+/* Timeline line */
+.chapters-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-gold) 10%, var(--color-gold) 90%, transparent);
+  transform: translateX(-50%);
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .chapters-timeline::before {
+    display: block;
+  }
+}
+
+/* ─── LORE LAYOUT ────────────────────────────────────────────────────────── */
+.lore-hero {
+  min-height: 25vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-6) var(--space-12);
+}
+
+.lore-controls {
+  padding: 0 var(--space-6) var(--space-8);
+  max-width: var(--max-content);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .lore-controls {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.lore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 0 var(--space-6) var(--space-24);
+}
+
+/* ─── INDEX / LANDING LAYOUT ─────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-12) var(--space-6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: 700px;
+}
+
+/* ─── MOBILE SIDEBAR TOGGLE ──────────────────────────────────────────────── */
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+@media (min-width: 900px) {
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
+/* ─── MOBILE DRAWER OVERLAY ──────────────────────────────────────────────── */
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 15, 0, 0.7);
+  z-index: calc(var(--z-overlay) - 1);
+}
+
+.drawer-overlay.active {
+  display: block;
+}
+
+/* ─── TEXT ALIGNMENT ─────────────────────────────────────────────────────── */
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.text-right  { text-align: right; }
+
+/* ─── VISIBILITY ─────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── POSITION UTILITIES ─────────────────────────────────────────────────── */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed    { position: fixed; }
+.inset-0  { inset: 0; }
+
+/* ─── OVERFLOW ───────────────────────────────────────────────────────────── */
+.overflow-hidden { overflow: hidden; }

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapters — The Cave of All Things</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    body { padding-top: 60px; }
+
+    .chapters-hero {
+      padding: var(--space-16) var(--space-6) var(--space-10);
+      text-align: center;
+      position: relative;
+    }
+
+    .chapters-hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      margin-bottom: var(--space-4);
+      display: block;
+    }
+
+    .chapters-hero__title {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      color: var(--color-ink);
+      margin-bottom: var(--space-4);
+    }
+
+    .chapters-hero__subtitle {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: var(--text-md);
+      color: var(--color-stone);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Overall progress */
+    #overall-progress {
+      max-width: 480px;
+      margin: var(--space-8) auto 0;
+    }
+
+    .progress-summary {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .progress-summary__text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-stone);
+      letter-spacing: 0.1em;
+    }
+
+    .progress-summary__bar {
+      width: 200px;
+      height: 3px;
+      background: rgba(107,101,96,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-summary__fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-gold), var(--color-ember));
+      border-radius: 2px;
+      transition: width 0.8s ease;
+    }
+
+    .progress-summary__complete {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      color: var(--color-gold);
+      animation: runeGlow 3s ease-in-out infinite;
+    }
+
+    /* Cards grid */
+    #chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 var(--space-6) var(--space-24);
+    }
+
+    @media (min-width: 640px) {
+      #chapters-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      #chapters-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Large chapter card */
+    .chapter-card-large {
+      padding: var(--space-6);
+      cursor: pointer;
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-card-large:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(26,15,0,0.2);
+    }
+
+    .chapter-card-large__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .chapter-card-large__title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: var(--color-ink);
+      margin-bottom: var(--space-3);
+      line-height: 1.3;
+      transition: color var(--transition-theme);
+    }
+
+    body.cave-mode .chapter-card-large__title {
+      color: var(--color-starlight);
+    }
+
+    .chapter-card-large__summary {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: var(--text-base);
+      color: var(--color-stone);
+      line-height: 1.7;
+      margin-bottom: var(--space-5);
+      transition: color var(--transition-theme);
+    }
+
+    body.cave-mode .chapter-card-large__summary {
+      color: var(--color-starlight-dim);
+    }
+
+    .chapter-card-large__footer {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .chapter-seal {
+      color: var(--color-gold);
+      font-size: var(--text-lg);
+      animation: starPulse 2s ease-in-out infinite;
+    }
+
+    .chapter-current-badge {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-rune-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-rune);
+      padding: 1px var(--space-2);
+    }
+
+    .chapter-complete-text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-gold-dim);
+      letter-spacing: 0.1em;
+    }
+
+    /* Chapter card decorative corner */
+    .chapter-card-large::after {
+      content: attr(data-chapter-id);
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(201,168,76,0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Site footer */
+    .site-footer {
+      background: var(--color-ink);
+      padding: var(--space-6);
+      text-align: center;
+    }
+
+    .site-footer__text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: rgba(242,232,213,0.25);
+      letter-spacing: 0.12em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="logo">The Cave</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="chapters.html" class="nav-link active">Chapters</a>
+      <a href="reader.html" class="nav-link">Read</a>
+      <a href="lore.html" class="nav-link">Codex</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="chapters-hero">
+    <span class="chapters-hero__eyebrow">The Story</span>
+    <h1 class="chapters-hero__title">Chapters</h1>
+    <p class="chapters-hero__subtitle">
+      Ten chapters. Two worlds. One boy who carries the weight of everything — for a little while.
+    </p>
+    <div id="overall-progress"></div>
+  </header>
+
+  <div class="gold-rule" style="max-width: 480px; margin: 0 auto var(--space-10);" aria-hidden="true"></div>
+
+  <!-- Chapters grid -->
+  <main>
+    <div id="chapters-grid" aria-label="Chapter list">
+      <!-- Rendered by chapters.js -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">The Cave of All Things &mdash; The knowledge is buried again. Waiting.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/story-data.js"></script>
+  <script src="js/lore-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/chapters.js"></script>
+
+</body>
+</html>

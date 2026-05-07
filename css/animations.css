@@ -1,0 +1,258 @@
+/*
+ * animations.css
+ * The Cave of All Things
+ * All @keyframe animations, transitions, and scroll-triggered animation classes.
+ * Particle effects, ambient FX, and theme transition animations.
+ */
+
+/* ─── KEYFRAMES ──────────────────────────────────────────────────────────── */
+
+/* Torch/candle flicker */
+@keyframes flicker {
+  0%   { opacity: 1;    transform: scaleX(1)    translateX(-50%) skewX(0deg);   }
+  10%  { opacity: 0.85; transform: scaleX(0.95) translateX(-50%) skewX(-2deg);  }
+  20%  { opacity: 1;    transform: scaleX(1.02) translateX(-50%) skewX(1deg);   }
+  35%  { opacity: 0.9;  transform: scaleX(0.98) translateX(-50%) skewX(2deg);   }
+  50%  { opacity: 1;    transform: scaleX(1)    translateX(-50%) skewX(-1deg);  }
+  65%  { opacity: 0.88; transform: scaleX(1.03) translateX(-50%) skewX(0deg);   }
+  80%  { opacity: 1;    transform: scaleX(0.97) translateX(-50%) skewX(-2deg);  }
+  90%  { opacity: 0.92; transform: scaleX(1.01) translateX(-50%) skewX(1deg);   }
+  100% { opacity: 1;    transform: scaleX(1)    translateX(-50%) skewX(0deg);   }
+}
+
+/* Flame body flicker (without translateX) */
+@keyframes flickerBody {
+  0%   { opacity: 1;    transform: scaleX(1)    skewX(0deg);  height: 40px; }
+  15%  { opacity: 0.8;  transform: scaleX(0.93) skewX(-3deg); height: 36px; }
+  30%  { opacity: 1;    transform: scaleX(1.04) skewX(2deg);  height: 42px; }
+  50%  { opacity: 0.88; transform: scaleX(0.97) skewX(-1deg); height: 38px; }
+  70%  { opacity: 1;    transform: scaleX(1.02) skewX(1deg);  height: 40px; }
+  85%  { opacity: 0.9;  transform: scaleX(0.95) skewX(-2deg); height: 37px; }
+  100% { opacity: 1;    transform: scaleX(1)    skewX(0deg);  height: 40px; }
+}
+
+/* Slow vertical float */
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Dust motes drifting */
+@keyframes dustMotes {
+  0%   { transform: translateY(0)   translateX(0);    opacity: 0;   }
+  10%  { opacity: 0.6; }
+  50%  { transform: translateY(-80px) translateX(20px); opacity: 0.3; }
+  90%  { opacity: 0.1; }
+  100% { transform: translateY(-160px) translateX(-10px); opacity: 0; }
+}
+
+/* Star pulse */
+@keyframes starPulse {
+  0%   { transform: scale(1);    opacity: 0.8; }
+  50%  { transform: scale(1.3);  opacity: 1;   }
+  100% { transform: scale(1);    opacity: 0.8; }
+}
+
+/* Rune glow color cycle */
+@keyframes runeGlow {
+  0%   { color: var(--color-gold);  text-shadow: 0 0 8px var(--color-gold-dim); }
+  50%  { color: var(--color-rune);  text-shadow: 0 0 12px var(--color-rune); }
+  100% { color: var(--color-gold);  text-shadow: 0 0 8px var(--color-gold-dim); }
+}
+
+/* Page / element reveal (fade + slide up) */
+@keyframes pageReveal {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Cosmic breath (radial pulse) */
+@keyframes cosmicBreath {
+  0%   { opacity: 0.4; transform: scale(1);    }
+  50%  { opacity: 0.8; transform: scale(1.05); }
+  100% { opacity: 0.4; transform: scale(1);    }
+}
+
+/* Typewriter cursor blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Fade in from left */
+@keyframes slideInLeft {
+  0%   { opacity: 0; transform: translateX(-24px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  0%   { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Progress bar fill */
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+/* Ember particle rise */
+@keyframes emberRise {
+  0%   { transform: translateY(0)    translateX(0)   scale(1);    opacity: 0.8; }
+  50%  { transform: translateY(-60px) translateX(8px) scale(0.7);  opacity: 0.5; }
+  100% { transform: translateY(-120px) translateX(-4px) scale(0.2); opacity: 0;   }
+}
+
+/* Light mote drift (cave mode) */
+@keyframes moteDrift {
+  0%   { transform: translateY(0)    translateX(0)    scale(1);    opacity: 0; }
+  10%  { opacity: 0.8; }
+  50%  { transform: translateY(-50px) translateX(15px) scale(1.2);  opacity: 0.5; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-100px) translateX(-8px) scale(0.5);  opacity: 0;   }
+}
+
+/* Infinite rotate (for lore icon) */
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Glitch flash (chapter theme transition) */
+@keyframes glitch {
+  0%   { clip-path: inset(0 0 98% 0); transform: translateX(-4px); }
+  10%  { clip-path: inset(20% 0 60% 0); transform: translateX(4px); }
+  20%  { clip-path: inset(60% 0 10% 0); transform: translateX(-2px); }
+  30%  { clip-path: inset(0 0 0 0);     transform: translateX(0); }
+  100% { clip-path: inset(0 0 0 0);     transform: translateX(0); }
+}
+
+/* ─── SCROLL-TRIGGERED ANIMATION BASE ───────────────────────────────────── */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-on-scroll.slide-left {
+  transform: translateX(-20px);
+}
+
+.animate-on-scroll.slide-left.visible {
+  transform: translateX(0);
+}
+
+.animate-on-scroll.scale-up {
+  transform: scale(0.95);
+}
+
+.animate-on-scroll.scale-up.visible {
+  transform: scale(1);
+}
+
+/* Stagger delays */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+
+/* ─── HERO ENTRANCE ──────────────────────────────────────────────────────── */
+.hero-title {
+  animation: pageReveal 1.2s ease both;
+  animation-delay: 0.3s;
+}
+
+.hero-subtitle {
+  animation: pageReveal 1.2s ease both;
+  animation-delay: 0.6s;
+}
+
+.hero-cta {
+  animation: pageReveal 1.2s ease both;
+  animation-delay: 0.9s;
+}
+
+/* ─── FLOATING ELEMENTS ──────────────────────────────────────────────────── */
+.float-slow  { animation: float 6s ease-in-out infinite; }
+.float-med   { animation: float 4s ease-in-out infinite; }
+.float-fast  { animation: float 3s ease-in-out infinite; }
+
+/* ─── RUNE ELEMENTS ──────────────────────────────────────────────────────── */
+.rune-animate { animation: runeGlow 4s ease-in-out infinite; }
+
+/* ─── TYPEWRITER EFFECT ──────────────────────────────────────────────────── */
+.typewriter-text {
+  font-family: var(--font-mono);
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--color-tech-glow);
+  animation: cursorBlink 0.8s step-end infinite;
+}
+
+.typewriter-text.done {
+  border-right: none;
+}
+
+/* ─── PARTICLE CANVAS ────────────────────────────────────────────────────── */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity var(--transition-slow);
+}
+
+/* ─── READING PROGRESS BAR ───────────────────────────────────────────────── */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-ember));
+  z-index: calc(var(--z-modal) + 10);
+  transition: width 0.1s ease;
+  box-shadow: 0 0 6px var(--color-gold-dim);
+}
+
+body.cave-mode #reading-progress {
+  background: linear-gradient(90deg, var(--color-tech-glow), var(--color-rune-bright));
+  box-shadow: 0 0 8px var(--color-tech-glow);
+}
+
+/* ─── MODAL APPEAR ───────────────────────────────────────────────────────── */
+.modal-enter {
+  animation: scaleIn 0.25s ease both;
+}
+
+.modal-overlay-enter {
+  animation: fadeIn 0.2s ease both;
+}
+
+/* ─── CHAPTER CARD STAGGER ───────────────────────────────────────────────── */
+.chapter-card:nth-child(1) { animation-delay: 0.05s; }
+.chapter-card:nth-child(2) { animation-delay: 0.1s;  }
+.chapter-card:nth-child(3) { animation-delay: 0.15s; }
+.chapter-card:nth-child(4) { animation-delay: 0.2s;  }
+.chapter-card:nth-child(5) { animation-delay: 0.25s; }
+.chapter-card:nth-child(6) { animation-delay: 0.3s;  }
+.chapter-card:nth-child(7) { animation-delay: 0.35s; }
+.chapter-card:nth-child(8) { animation-delay: 0.4s;  }
+.chapter-card:nth-child(9) { animation-delay: 0.45s; }
+.chapter-card:nth-child(10){ animation-delay: 0.5s;  }

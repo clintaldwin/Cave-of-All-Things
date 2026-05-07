@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cave of All Things</title>
+  <meta name="description" content="A story of one boy. The knowledge of everything. And the mercy of forgetting." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* ── INDEX-SPECIFIC STYLES ── */
+
+    /* Torn parchment mask over starfield */
+    .hero-starfield {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Parchment overlay with ragged bottom edge */
+    .parchment-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse 120% 100% at 50% 50%,
+        rgba(242, 232, 213, 0.92) 0%,
+        rgba(232, 217, 190, 0.85) 40%,
+        rgba(212, 196, 160, 0.65) 65%,
+        transparent 100%);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cellipse cx='600' cy='380' rx='580' ry='360'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cellipse cx='600' cy='380' rx='580' ry='360'/%3E%3C/svg%3E");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+
+    /* Torches in corners */
+    .torch-corner {
+      position: fixed;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .torch-corner.tl { top: 80px; left: 24px; }
+    .torch-corner.tr { top: 80px; right: 24px; }
+    .torch-corner.bl { bottom: 40px; left: 24px; display: none; }
+    .torch-corner.br { bottom: 40px; right: 24px; display: none; }
+
+    @media (min-width: 700px) {
+      .torch-corner.bl,
+      .torch-corner.br { display: flex; }
+    }
+
+    .torch-stick {
+      width: 4px;
+      height: 32px;
+      background: linear-gradient(180deg, #5a3a1a, #3a200a);
+      border-radius: 2px;
+    }
+
+    .torch-head {
+      width: 10px;
+      height: 8px;
+      background: #3a200a;
+      border-radius: 2px;
+      margin-bottom: -2px;
+    }
+
+    /* Hero layout */
+    .hero {
+      background: var(--color-void);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      z-index: 5;
+      position: relative;
+    }
+
+    .site-title {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 900;
+      color: var(--color-ink);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-6);
+    }
+
+    .site-subtitle {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: var(--text-lg);
+      color: var(--color-ink-soft);
+      max-width: 520px;
+      margin: 0 auto var(--space-10);
+      line-height: 1.7;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    @media (min-width: 500px) {
+      .hero-cta-group {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: var(--space-8);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      opacity: 0.5;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .scroll-indicator__line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--color-gold), transparent);
+    }
+
+    .scroll-indicator__text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      writing-mode: vertical-rl;
+    }
+
+    /* Second section — story preview */
+    .intro-section {
+      background: var(--color-parchment-dark);
+      padding: var(--space-24) var(--space-6);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .intro-ornament {
+      font-size: var(--text-4xl);
+      color: var(--color-gold);
+      margin-bottom: var(--space-6);
+      animation: runeGlow 5s ease-in-out infinite;
+      display: block;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      color: var(--color-ink);
+      margin-bottom: var(--space-6);
+    }
+
+    .intro-text {
+      max-width: 620px;
+      margin: 0 auto var(--space-8);
+      font-size: var(--text-md);
+      font-style: italic;
+      line-height: 1.9;
+      color: var(--color-ink-soft);
+    }
+
+    /* Features strip */
+    .features-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      max-width: 900px;
+      margin: var(--space-12) auto 0;
+    }
+
+    @media (min-width: 600px) {
+      .features-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: var(--space-6);
+    }
+
+    .feature-icon {
+      font-size: var(--text-3xl);
+      display: block;
+      margin-bottom: var(--space-3);
+      animation: runeGlow 4s ease-in-out infinite;
+    }
+
+    .feature-label {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      color: var(--color-gold);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: var(--space-2);
+    }
+
+    .feature-desc {
+      font-size: var(--text-sm);
+      font-style: italic;
+      color: var(--color-stone);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--color-ink);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+    }
+
+    .site-footer__text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: rgba(242,232,213,0.3);
+      letter-spacing: 0.15em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="logo">The Cave</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="chapters.html" class="nav-link">Chapters</a>
+      <a href="reader.html" class="nav-link">Read</a>
+      <a href="lore.html" class="nav-link">Codex</a>
+    </div>
+  </nav>
+
+  <!-- Torch corners -->
+  <div class="torch-corner tl" aria-hidden="true">
+    <div class="torch-flame"></div>
+    <div class="torch-head"></div>
+    <div class="torch-stick"></div>
+  </div>
+  <div class="torch-corner tr" aria-hidden="true">
+    <div class="torch-flame"></div>
+    <div class="torch-head"></div>
+    <div class="torch-stick"></div>
+  </div>
+  <div class="torch-corner bl" aria-hidden="true">
+    <div class="torch-flame"></div>
+    <div class="torch-head"></div>
+    <div class="torch-stick"></div>
+  </div>
+  <div class="torch-corner br" aria-hidden="true">
+    <div class="torch-flame"></div>
+    <div class="torch-head"></div>
+    <div class="torch-stick"></div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero">
+    <!-- Starfield background -->
+    <div class="hero-starfield" aria-hidden="true">
+      <div class="starfield"></div>
+    </div>
+
+    <!-- Parchment overlay -->
+    <div class="parchment-overlay" aria-hidden="true"></div>
+
+    <!-- Hero content -->
+    <div class="hero-content text-center">
+      <h1 class="site-title hero-title">
+        The Cave<br>of All Things
+      </h1>
+      <p class="site-subtitle hero-subtitle">
+        A story of one boy. The knowledge of everything.<br>
+        And the mercy of forgetting.
+      </p>
+      <div class="hero-cta-group hero-cta">
+        <a href="reader.html?chapter=1" class="btn btn-primary">Begin the Story</a>
+        <a href="lore.html" class="btn btn-secondary">Enter the Codex</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-indicator__text">Scroll</span>
+      <div class="scroll-indicator__line"></div>
+    </div>
+  </section>
+
+  <!-- Introduction section -->
+  <section class="intro-section" aria-label="About the story">
+    <span class="intro-ornament animate-on-scroll" aria-hidden="true">⬟</span>
+    <h2 class="intro-title animate-on-scroll">A medieval boy. An ancient cave. The lore of all existence.</h2>
+    <p class="intro-text animate-on-scroll">
+      Aldric is sixteen. He has never left the county in which he was born. He has a cracked boot,
+      a good bow, and no future that anyone can name. One morning, hunting in the wildwood, he
+      finds a door in a hill — a door that opens to his touch. What is inside will show him the
+      birth of the universe, the rise and fall of every civilization, the secrets of consciousness
+      and death and time. And then he will forget all of it. The forgetting is the point.
+    </p>
+
+    <div class="gold-rule animate-on-scroll" aria-hidden="true"></div>
+
+    <div class="features-strip">
+      <div class="feature-item animate-on-scroll stagger-1">
+        <span class="feature-icon">📜</span>
+        <span class="feature-label">10 Chapters</span>
+        <span class="feature-desc">Full literary prose — from medieval mud to cosmic void and back again.</span>
+      </div>
+      <div class="feature-item animate-on-scroll stagger-2">
+        <span class="feature-icon">⬟</span>
+        <span class="feature-label">20 Lore Entries</span>
+        <span class="feature-desc">A living codex of ancient mysteries, quantum physics, and lost civilizations.</span>
+      </div>
+      <div class="feature-item animate-on-scroll stagger-3">
+        <span class="feature-icon">✦</span>
+        <span class="feature-label">Dual Worlds</span>
+        <span class="feature-desc">The story shifts between two visual modes — parchment and void.</span>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--space-12);" class="animate-on-scroll">
+      <a href="chapters.html" class="btn btn-primary">View All Chapters</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">The Cave of All Things &mdash; A Literary Experience &mdash; The knowledge is buried again. Waiting.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/story-data.js"></script>
+  <script src="js/lore-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+</body>
+</html>

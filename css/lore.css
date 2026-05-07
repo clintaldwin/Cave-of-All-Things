@@ -1,0 +1,234 @@
+/*
+ * lore.css
+ * The Cave of All Things
+ * Styles specific to the Lore Codex page: entry cards, modal entries,
+ * category badges, search interface, and cosmic expansion animations.
+ */
+
+/* ─── LORE PAGE BODY ─────────────────────────────────────────────────────── */
+
+/* ─── LORE HERO ──────────────────────────────────────────────────────────── */
+.lore-hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--color-tech-dim);
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.lore-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--color-gold);
+  margin-bottom: var(--space-4);
+  line-height: 1.1;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-hero__title {
+  color: var(--color-tech-glow);
+  text-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
+}
+
+.lore-hero__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-style: italic;
+  color: var(--color-stone);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.8;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-hero__subtitle {
+  color: var(--color-starlight-dim);
+}
+
+/* ─── CATEGORY SECTION HEADERS ───────────────────────────────────────────── */
+.lore-category-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+}
+
+.lore-category-header__text {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-dim);
+  white-space: nowrap;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-category-header__text {
+  color: var(--color-tech-dim);
+}
+
+.lore-category-header__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold-dim), transparent);
+  transition: background var(--transition-theme);
+}
+
+body.cave-mode .lore-category-header__line {
+  background: linear-gradient(90deg, var(--color-tech-dim), transparent);
+}
+
+/* ─── LORE MODAL SPECIFIC ────────────────────────────────────────────────── */
+.lore-modal-icon {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  display: block;
+  margin-bottom: var(--space-4);
+  text-align: center;
+  animation: runeGlow 4s ease-in-out infinite;
+}
+
+.lore-modal-category {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: var(--space-2);
+  transition: color var(--transition-theme);
+}
+
+.lore-modal-category.ancient { color: var(--color-ember); }
+.lore-modal-category.cosmic  { color: var(--color-rune-bright); }
+.lore-modal-category.physics { color: var(--color-tech-glow); }
+.lore-modal-category.myth    { color: var(--color-gold); }
+.lore-modal-category.philosophy { color: var(--color-moss-light); }
+.lore-modal-category.future  { color: var(--color-starlight); }
+
+.lore-modal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  text-align: center;
+  margin-bottom: var(--space-6);
+  line-height: 1.2;
+  color: var(--color-ink);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-modal-title {
+  color: var(--color-starlight);
+}
+
+.lore-modal-content {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.9;
+  color: var(--color-ink-soft);
+  font-style: italic;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-modal-content {
+  color: var(--color-starlight-dim);
+}
+
+.lore-modal-content p {
+  margin-bottom: var(--space-4);
+}
+
+.lore-modal-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── LORE CARD HOVER GLOW (cave-mode) ───────────────────────────────────── */
+body.cave-mode .lore-card {
+  position: relative;
+}
+
+body.cave-mode .lore-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--color-tech-dim), transparent, var(--color-rune)) border-box;
+  mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition-med);
+}
+
+body.cave-mode .lore-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── COUNT CHIP ─────────────────────────────────────────────────────────── */
+.result-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-stone);
+  letter-spacing: 0.08em;
+  padding: var(--space-2) 0;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .result-count {
+  color: var(--color-starlight-dim);
+}
+
+/* ─── EMPTY STATE ────────────────────────────────────────────────────────── */
+.lore-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-20) var(--space-6);
+}
+
+.lore-empty__icon {
+  font-size: var(--text-4xl);
+  opacity: 0.3;
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.lore-empty__text {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--color-stone);
+  font-size: var(--text-lg);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-empty__text {
+  color: var(--color-starlight-dim);
+}
+
+/* ─── LORE CARD EXPANDED STATE ───────────────────────────────────────────── */
+.lore-card.expanded {
+  grid-column: 1 / -1;
+  animation: scaleIn 0.3s ease;
+}
+
+/* ─── SOURCE TAG ─────────────────────────────────────────────────────────── */
+.lore-source-tag {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-stone);
+  border-top: 1px solid rgba(107, 101, 96, 0.2);
+  padding-top: var(--space-4);
+  width: 100%;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-source-tag {
+  color: var(--color-tech-dim);
+  border-top-color: rgba(0, 229, 255, 0.1);
+}

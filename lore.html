@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lore Codex — The Cave of All Things</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/lore.css" />
+
+  <style>
+    body {
+      padding-top: 60px;
+      /* Lore page always in cave mode — set by lore.js */
+    }
+
+    /* Nav adjustments for dark background */
+    .site-nav {
+      background: linear-gradient(180deg, rgba(4,2,10,0.95) 0%, transparent 100%);
+    }
+
+    /* Starfield always visible on lore page */
+    .lore-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Lore hero */
+    .lore-hero {
+      padding: var(--space-16) var(--space-6) var(--space-10);
+      text-align: center;
+      position: relative;
+    }
+
+    .lore-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-tech-glow), transparent);
+    }
+
+    /* Hexagonal ornament */
+    .lore-hex {
+      display: inline-block;
+      font-size: var(--text-4xl);
+      color: var(--color-tech-glow);
+      margin-bottom: var(--space-4);
+      animation: cosmicBreath 4s ease-in-out infinite;
+      text-shadow: 0 0 30px rgba(0,229,255,0.4);
+    }
+
+    /* Controls bar */
+    .lore-controls-bar {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 var(--space-6) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 700px) {
+      .lore-controls-bar {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .lore-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* Search bar in cave mode */
+    .search-bar {
+      background: rgba(0,229,255,0.04);
+      border-color: var(--color-tech-dim);
+      max-width: 300px;
+    }
+
+    .search-bar input {
+      color: var(--color-starlight);
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--color-tech-glow);
+      background: rgba(0,229,255,0.07);
+    }
+
+    .search-icon {
+      color: var(--color-tech-dim);
+      font-size: var(--text-sm);
+      flex-shrink: 0;
+    }
+
+    /* Lore grid */
+    #lore-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 var(--space-6) var(--space-24);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-6);
+    }
+
+    /* Card styling in cave mode */
+    body.cave-mode .lore-card {
+      background: rgba(10, 5, 20, 0.8);
+      border: 1px solid rgba(74, 127, 165, 0.2);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(0,229,255,0.06);
+    }
+
+    body.cave-mode .lore-card:hover {
+      border-color: rgba(0,229,255,0.3);
+      box-shadow: 0 8px 40px rgba(0,229,255,0.08), 0 0 0 1px rgba(0,229,255,0.1);
+    }
+
+    /* Modal in cave mode */
+    body.cave-mode .modal-box {
+      background: rgba(8,4,18,0.98);
+      border: 1px solid rgba(74,127,165,0.3);
+    }
+
+    /* Tech decoration panel top */
+    .lore-top-panel {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-tech-dim);
+      text-align: center;
+      padding: var(--space-3) 0;
+      letter-spacing: 0.2em;
+      opacity: 0.6;
+    }
+
+    /* Result count */
+    .result-count {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-tech-dim);
+      letter-spacing: 0.1em;
+      padding: var(--space-2);
+      align-self: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: rgba(4,2,10,0.95);
+      border-top: 1px solid rgba(0,229,255,0.08);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+    }
+
+    .site-footer__text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: rgba(212,232,255,0.2);
+      letter-spacing: 0.15em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starfield background (always visible on lore page) -->
+  <div class="lore-bg" aria-hidden="true">
+    <div class="starfield"></div>
+    <div class="cave-glow"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="logo" style="color: var(--color-tech-glow);">The Cave</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="chapters.html" class="nav-link">Chapters</a>
+      <a href="reader.html" class="nav-link">Read</a>
+      <a href="lore.html" class="nav-link active">Codex</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="lore-hero">
+    <span class="lore-hex" aria-hidden="true">⬟</span>
+    <span class="lore-hero__eyebrow">Cave Archive — Index of All Things</span>
+    <h1 class="lore-hero__title">The Lore Codex</h1>
+    <p class="lore-hero__subtitle">
+      Ancient civilizations, quantum physics, the secrets of consciousness,
+      and what the cave knows of death. Compiled from the archive within.
+    </p>
+  </header>
+
+  <!-- Tech panel decoration -->
+  <div class="lore-top-panel" aria-hidden="true">
+    // ARCHIVE STATUS: ACTIVE &nbsp; — &nbsp; ENTRIES INDEXED: 20 &nbsp; — &nbsp; ACCESS: OPEN
+  </div>
+
+  <!-- Controls -->
+  <div class="lore-controls-bar">
+    <!-- Search -->
+    <div class="lore-search-wrap">
+      <div class="search-bar" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search"
+               id="lore-search"
+               placeholder="Search the archive..."
+               aria-label="Search lore entries" />
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div style="display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-end;">
+      <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category">
+        <!-- Rendered by lore.js -->
+      </div>
+      <span id="lore-count" class="result-count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <!-- Lore grid -->
+  <main>
+    <div id="lore-grid" aria-label="Lore entries" aria-live="polite">
+      <!-- Rendered by lore.js -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">The Cave of All Things &mdash; Archive System &mdash; The knowledge is buried again. Waiting.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/story-data.js"></script>
+  <script src="js/lore-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/lore.js"></script>
+
+</body>
+</html>

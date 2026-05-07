@@ -1,0 +1,372 @@
+/*
+ * reader.css
+ * The Cave of All Things
+ * Specific styles for the story reading experience: prose typography,
+ * sidebar navigation, chapter transitions, and cave-mode text rendering.
+ */
+
+/* ─── SIDEBAR ────────────────────────────────────────────────────────────── */
+.sidebar-header {
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.sidebar-header a {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-gold-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: color var(--transition-fast);
+}
+
+.sidebar-header a:hover {
+  color: var(--color-gold);
+}
+
+body.cave-mode .sidebar-header a {
+  color: var(--color-tech-dim);
+}
+
+body.cave-mode .sidebar-header a:hover {
+  color: var(--color-tech-glow);
+}
+
+.sidebar-chapter-list {
+  padding: var(--space-4) 0;
+  flex: 1;
+}
+
+.sidebar-chapter-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  text-decoration: none;
+}
+
+.sidebar-chapter-item:hover {
+  background: rgba(201, 168, 76, 0.07);
+}
+
+.sidebar-chapter-item.active {
+  background: rgba(201, 168, 76, 0.12);
+  border-left: 2px solid var(--color-gold);
+}
+
+body.cave-mode .sidebar-chapter-item:hover {
+  background: rgba(0, 229, 255, 0.05);
+}
+
+body.cave-mode .sidebar-chapter-item.active {
+  background: rgba(0, 229, 255, 0.08);
+  border-left-color: var(--color-tech-glow);
+}
+
+.sidebar-chapter-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold-dim);
+  min-width: 28px;
+  padding-top: 3px;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .sidebar-chapter-num {
+  color: var(--color-tech-dim);
+}
+
+.sidebar-chapter-title {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  line-height: 1.4;
+  font-style: italic;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .sidebar-chapter-title {
+  color: var(--color-starlight-dim);
+}
+
+.sidebar-chapter-item.active .sidebar-chapter-title {
+  color: var(--color-ink);
+  font-style: normal;
+}
+
+body.cave-mode .sidebar-chapter-item.active .sidebar-chapter-title {
+  color: var(--color-starlight);
+}
+
+.sidebar-chapter-item.completed .sidebar-chapter-title::after {
+  content: ' ✦';
+  color: var(--color-gold);
+  font-style: normal;
+}
+
+/* ─── CHAPTER HEADER ─────────────────────────────────────────────────────── */
+.chapter-header {
+  text-align: center;
+  padding: var(--space-16) 0 var(--space-8);
+  position: relative;
+}
+
+.chapter-number-display {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--color-gold-dim);
+  margin-bottom: var(--space-4);
+  display: block;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .chapter-number-display {
+  color: var(--color-tech-dim);
+}
+
+.chapter-title-display {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--color-ink);
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .chapter-title-display {
+  color: var(--color-starlight);
+  text-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
+}
+
+.chapter-theme-badge {
+  margin-bottom: var(--space-6);
+}
+
+/* ─── PROSE ──────────────────────────────────────────────────────────────── */
+.prose {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.9;
+  color: var(--color-ink);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .prose {
+  color: var(--color-starlight);
+}
+
+.prose p {
+  margin-bottom: var(--space-6);
+}
+
+.prose em {
+  color: var(--color-blood-dim);
+  font-style: italic;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .prose em {
+  color: var(--color-tech-glow);
+}
+
+.prose strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+body.cave-mode .prose strong {
+  color: var(--color-starlight);
+}
+
+/* ─── CHAPTER NAVIGATION ─────────────────────────────────────────────────── */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-12) 0 var(--space-8);
+  gap: var(--space-4);
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  margin-top: var(--space-12);
+  transition: border-color var(--transition-theme);
+}
+
+body.cave-mode .chapter-nav {
+  border-top-color: rgba(0, 229, 255, 0.15);
+}
+
+.chapter-nav__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-stone);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: var(--space-1);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .chapter-nav__label {
+  color: var(--color-starlight-dim);
+}
+
+.chapter-nav__title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  display: block;
+  color: var(--color-ink);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .chapter-nav__title {
+  color: var(--color-starlight);
+}
+
+/* ─── CAVE MODE PROSE OVERRIDES ──────────────────────────────────────────── */
+body.cave-mode .chapter-header::after {
+  content: '';
+  display: block;
+  margin: var(--space-6) auto 0;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-tech-glow), transparent);
+}
+
+body.cave-mode .prose {
+  text-shadow: 0 0 1px rgba(212, 232, 255, 0.1);
+}
+
+/* ─── MOBILE SIDEBAR ─────────────────────────────────────────────────────── */
+.reader-sidebar.mobile-open {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex !important;
+  z-index: calc(var(--z-overlay) + 1);
+  width: var(--sidebar-width);
+  max-width: 80vw;
+  box-shadow: 4px 0 24px rgba(26, 15, 0, 0.3);
+}
+
+body.cave-mode .reader-sidebar.mobile-open {
+  box-shadow: 4px 0 24px rgba(0, 229, 255, 0.1);
+}
+
+/* ─── READING COMPLETE BANNER ────────────────────────────────────────────── */
+.reading-complete {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  margin-top: var(--space-8);
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.reading-complete__seal {
+  font-size: var(--text-4xl);
+  margin-bottom: var(--space-4);
+  animation: starPulse 3s ease-in-out infinite;
+}
+
+.reading-complete__text {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-gold);
+  margin-bottom: var(--space-6);
+}
+
+/* ─── INLINE LORE PANEL ──────────────────────────────────────────────────── */
+.inline-lore-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 90vw;
+  padding: var(--space-8) var(--space-6);
+  overflow-y: auto;
+  z-index: var(--z-overlay);
+  transform: translateX(100%);
+  transition: transform var(--transition-med);
+  box-shadow: -4px 0 32px rgba(26, 15, 0, 0.2);
+}
+
+.inline-lore-panel.open {
+  transform: translateX(0);
+}
+
+body.cave-mode .inline-lore-panel {
+  box-shadow: -4px 0 32px rgba(0, 229, 255, 0.1);
+}
+
+.inline-lore-panel__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-size: var(--text-lg);
+  color: var(--color-stone);
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.inline-lore-panel__close:hover {
+  color: var(--color-ink);
+}
+
+body.cave-mode .inline-lore-panel__close:hover {
+  color: var(--color-tech-glow);
+}
+
+.inline-lore-panel__icon {
+  font-size: var(--text-3xl);
+  display: block;
+  margin-bottom: var(--space-4);
+  animation: runeGlow 4s ease-in-out infinite;
+}
+
+.inline-lore-panel__category {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-stone);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .inline-lore-panel__category {
+  color: var(--color-tech-dim);
+}
+
+.inline-lore-panel__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-4);
+  color: var(--color-ink);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .inline-lore-panel__title {
+  color: var(--color-starlight);
+}
+
+.inline-lore-panel__content {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-ink-soft);
+  font-style: italic;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .inline-lore-panel__content {
+  color: var(--color-starlight-dim);
+}

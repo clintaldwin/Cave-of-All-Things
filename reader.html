@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader — The Cave of All Things</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/reader.css" />
+
+  <style>
+    html, body { height: 100%; }
+
+    /* Top reader bar */
+    .reader-topbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-raised);
+      background: var(--color-parchment);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-6);
+      transition: background var(--transition-theme), border-color var(--transition-theme);
+    }
+
+    body.cave-mode .reader-topbar {
+      background: rgba(4,2,10,0.95);
+      border-bottom-color: rgba(0,229,255,0.1);
+    }
+
+    .reader-topbar__back {
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      color: var(--color-gold-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      transition: color var(--transition-fast);
+    }
+    .reader-topbar__back:hover { color: var(--color-gold); }
+    body.cave-mode .reader-topbar__back { color: var(--color-tech-dim); }
+    body.cave-mode .reader-topbar__back:hover { color: var(--color-tech-glow); }
+
+    .reader-topbar__chapter {
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      color: var(--color-stone);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color var(--transition-theme);
+    }
+    body.cave-mode .reader-topbar__chapter { color: var(--color-starlight-dim); }
+
+    .topbar-spacer { flex: 1; }
+
+    /* Mobile sidebar toggle */
+    #sidebar-toggle {
+      background: none;
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: var(--space-2) var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-gold-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-height: 36px;
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+    #sidebar-toggle:hover { color: var(--color-gold); border-color: var(--color-gold); }
+    body.cave-mode #sidebar-toggle { border-color: rgba(0,229,255,0.2); color: var(--color-tech-dim); }
+
+    @media (min-width: 900px) { #sidebar-toggle { display: none; } }
+
+    /* Sidebar */
+    .reader-sidebar {
+      background: var(--color-parchment-dark);
+      border-right: 1px solid rgba(201,168,76,0.15);
+    }
+    body.cave-mode .reader-sidebar {
+      background: rgba(4,2,10,0.95);
+      border-right-color: rgba(0,229,255,0.08);
+    }
+
+    /* Chapter nav footer */
+    .chapter-nav-wrap {
+      padding: var(--space-12) 0 var(--space-8);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      margin-top: var(--space-12);
+    }
+    body.cave-mode .chapter-nav-wrap {
+      border-top-color: rgba(0,229,255,0.15);
+    }
+
+    #chapter-nav {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    #chapter-nav button {
+      flex: 1;
+      display: block;
+      padding: var(--space-4) var(--space-5);
+      text-align: center;
+      border: 1px solid rgba(201,168,76,0.25);
+      transition: all var(--transition-med);
+      background: rgba(242,232,213,0.4);
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+    #chapter-nav button:hover { background: rgba(201,168,76,0.08); border-color: var(--color-gold-dim); }
+    body.cave-mode #chapter-nav button { background: rgba(0,229,255,0.03); border-color: rgba(0,229,255,0.1); }
+    body.cave-mode #chapter-nav button:hover { background: rgba(0,229,255,0.07); border-color: var(--color-tech-dim); }
+
+    /* Lore panel backdrop */
+    #lore-panel-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,15,0,0.4);
+      z-index: calc(var(--z-overlay) - 1);
+    }
+    #lore-panel-overlay.active { display: block; }
+    body.cave-mode #lore-panel-overlay { background: rgba(4,2,10,0.6); }
+
+    /* Inline lore panel */
+    .inline-lore-panel {
+      background: var(--color-parchment);
+      border-left: 1px solid rgba(201,168,76,0.3);
+    }
+    body.cave-mode .inline-lore-panel {
+      background: var(--color-void-light);
+      border-left-color: rgba(0,229,255,0.2);
+    }
+
+    /* Cave-mode chapter header glow */
+    body.cave-mode #chapter-header {
+      position: relative;
+    }
+    body.cave-mode #chapter-header::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px; height: 300px;
+      background: radial-gradient(ellipse, rgba(0,229,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading progress bar -->
+  <div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Drawer overlay (mobile sidebar) -->
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- Lore panel backdrop -->
+  <div id="lore-panel-overlay" aria-hidden="true"></div>
+
+  <!-- Reader layout -->
+  <div class="reader-layout">
+
+    <!-- Sidebar — id used by reader.js toggle logic -->
+    <aside class="reader-sidebar" id="reader-sidebar" aria-label="Chapter navigation">
+      <div class="sidebar-header">
+        <a href="chapters.html">← All Chapters</a>
+      </div>
+      <!-- id="sidebar-chapter-list" populated by reader.js -->
+      <nav id="sidebar-chapter-list" class="sidebar-chapter-list" aria-label="Chapter list"></nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="reader-main">
+
+      <!-- Top bar -->
+      <div class="reader-topbar">
+        <button id="sidebar-toggle" aria-label="Toggle chapter list" aria-expanded="false">☰ Chapters</button>
+        <span class="topbar-spacer"></span>
+        <span class="reader-topbar__chapter" id="topbar-chapter-title">Loading…</span>
+        <a href="chapters.html" class="reader-topbar__back" aria-label="Back to chapters">← Back</a>
+      </div>
+
+      <!-- Story content -->
+      <article class="reader-content">
+
+        <!--
+          IMPORTANT: reader.js writes the ENTIRE header block into #chapter-header.
+          Do NOT put child elements here — they will be replaced on load.
+        -->
+        <header id="chapter-header" class="chapter-header animate-on-scroll"></header>
+
+        <!-- Prose container — reader.js appends <p> elements here -->
+        <div class="prose" id="chapter-prose" aria-live="polite"></div>
+
+        <!-- Ornamental divider -->
+        <div class="ornament" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+        <!-- Chapter prev/next — reader.js fills #chapter-nav -->
+        <div class="chapter-nav-wrap">
+          <nav id="chapter-nav" aria-label="Next and previous chapters"></nav>
+        </div>
+
+      </article>
+    </main>
+
+  </div>
+
+  <!-- Inline lore panel — built by reader.js buildLorePanel() -->
+
+  <!-- Scripts -->
+  <script src="js/story-data.js"></script>
+  <script src="js/lore-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/reader.js"></script>
+
+  <script>
+    // Keep topbar chapter title in sync with rendered chapter title
+    document.addEventListener('DOMContentLoaded', () => {
+      const headerEl = document.getElementById('chapter-header');
+      const topbarEl = document.getElementById('topbar-chapter-title');
+      if (headerEl && topbarEl) {
+        new MutationObserver(() => {
+          const h1 = headerEl.querySelector('h1');
+          if (h1 && h1.textContent) topbarEl.textContent = h1.textContent;
+        }).observe(headerEl, { childList: true, subtree: true });
+      }
+
+      // Lore panel aria + overlay sync
+      const loreOverlay = document.getElementById('lore-panel-overlay');
+      if (loreOverlay) {
+        // Delegated: reader.js manages the panel element itself
+        document.addEventListener('lore-panel-open',  () => loreOverlay.classList.add('active'));
+        document.addEventListener('lore-panel-close', () => loreOverlay.classList.remove('active'));
+        loreOverlay.addEventListener('click', () => {
+          const p = document.getElementById('inline-lore-panel');
+          if (p) p.classList.remove('open');
+          loreOverlay.classList.remove('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

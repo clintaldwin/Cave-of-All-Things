@@ -1,0 +1,628 @@
+/*
+ * components.css
+ * The Cave of All Things
+ * Reusable UI components: buttons, navigation, cards, modals, tooltips,
+ * scroll elements, chapter badges, and the lore tooltip panel.
+ */
+
+/* ─── SITE NAVIGATION ────────────────────────────────────────────────────── */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-overlay);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(26, 15, 0, 0.6) 0%, transparent 100%);
+  transition: background var(--transition-theme);
+  backdrop-filter: blur(2px);
+}
+
+body.cave-mode .site-nav {
+  background: linear-gradient(180deg, rgba(4, 2, 10, 0.8) 0%, transparent 100%);
+}
+
+.site-nav .logo {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .site-nav .logo {
+  color: var(--color-tech-glow);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-parchment);
+  opacity: 0.8;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  opacity: 1;
+  color: var(--color-gold);
+}
+
+body.cave-mode .nav-link:hover,
+body.cave-mode .nav-link.active {
+  color: var(--color-tech-glow);
+}
+
+/* ─── BUTTONS ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--transition-med),
+    color var(--transition-med),
+    transform var(--transition-fast),
+    box-shadow var(--transition-med);
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Primary button — gold on parchment */
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: 0 2px 12px rgba(201, 168, 76, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--color-gold-bright);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.5);
+}
+
+/* Secondary button — outlined */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-dim);
+}
+
+.btn-secondary:hover {
+  background: rgba(201, 168, 76, 0.1);
+  border-color: var(--color-gold);
+}
+
+/* Cave mode button */
+body.cave-mode .btn-primary {
+  background: var(--color-tech-glow);
+  color: var(--color-void);
+  box-shadow: 0 2px 16px rgba(0, 229, 255, 0.3);
+}
+
+body.cave-mode .btn-primary:hover {
+  background: var(--color-tech-bright);
+  box-shadow: 0 4px 24px rgba(0, 229, 255, 0.5);
+}
+
+body.cave-mode .btn-secondary {
+  color: var(--color-tech-glow);
+  border-color: var(--color-tech-dim);
+}
+
+body.cave-mode .btn-secondary:hover {
+  background: rgba(0, 229, 255, 0.08);
+  border-color: var(--color-tech-glow);
+}
+
+/* Parchment tab button (reader prev/next) */
+.btn-tab {
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background:
+    linear-gradient(145deg, var(--color-parchment-dark), var(--color-parchment-deeper));
+  border: 1px solid var(--color-gold-dim);
+  box-shadow: 0 2px 8px rgba(26, 15, 0, 0.15);
+  min-height: 44px;
+  transition: all var(--transition-med);
+}
+
+.btn-tab:hover {
+  background: linear-gradient(145deg, var(--color-parchment), var(--color-parchment-dark));
+  box-shadow: 0 4px 16px rgba(26, 15, 0, 0.2);
+}
+
+body.cave-mode .btn-tab {
+  color: var(--color-starlight);
+  background: linear-gradient(145deg, rgba(0,229,255,0.05), rgba(0,229,255,0.02));
+  border-color: var(--color-tech-dim);
+}
+
+body.cave-mode .btn-tab:hover {
+  background: linear-gradient(145deg, rgba(0,229,255,0.1), rgba(0,229,255,0.05));
+}
+
+/* ─── CHAPTER BADGES ─────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 2px var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.badge-medieval {
+  background: rgba(61, 92, 46, 0.15);
+  color: var(--color-moss-light);
+  border: 1px solid rgba(61, 92, 46, 0.3);
+}
+
+.badge-cave {
+  background: rgba(0, 229, 255, 0.08);
+  color: var(--color-tech-glow);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.badge-cosmic {
+  background: rgba(74, 127, 165, 0.15);
+  color: var(--color-rune-bright);
+  border: 1px solid rgba(74, 127, 165, 0.3);
+}
+
+/* ─── CHAPTER CARD ───────────────────────────────────────────────────────── */
+.chapter-card {
+  position: relative;
+  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-8);
+  cursor: pointer;
+  transition: transform var(--transition-med), box-shadow var(--transition-med);
+  animation: pageReveal 0.6s ease both;
+}
+
+.chapter-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--color-gold), var(--color-ember));
+  opacity: 0;
+  transition: opacity var(--transition-med);
+}
+
+.chapter-card:hover::before,
+.chapter-card.active::before {
+  opacity: 1;
+}
+
+.chapter-card:hover {
+  transform: translateX(4px);
+}
+
+.chapter-card.completed .chapter-card__seal {
+  display: flex;
+}
+
+.chapter-card__number {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-gold-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.chapter-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .chapter-card__title {
+  color: var(--color-starlight);
+}
+
+.chapter-card__summary {
+  font-size: var(--text-sm);
+  color: var(--color-stone);
+  font-style: italic;
+  line-height: 1.6;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .chapter-card__summary {
+  color: var(--color-starlight-dim);
+}
+
+.chapter-card__seal {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+}
+
+/* ─── LORE CARD ──────────────────────────────────────────────────────────── */
+.lore-card {
+  padding: var(--space-6);
+  cursor: pointer;
+  transition: transform var(--transition-med), box-shadow var(--transition-med);
+  animation: pageReveal 0.5s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.lore-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(201, 168, 76, 0);
+  transition: background var(--transition-med);
+  pointer-events: none;
+}
+
+.lore-card:hover::after {
+  background: rgba(201, 168, 76, 0.04);
+}
+
+body.cave-mode .lore-card:hover::after {
+  background: rgba(0, 229, 255, 0.04);
+}
+
+.lore-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(26, 15, 0, 0.2);
+}
+
+body.cave-mode .lore-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 229, 255, 0.1);
+}
+
+.lore-card__icon {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-3);
+  display: block;
+  animation: runeGlow 5s ease-in-out infinite;
+}
+
+.lore-card__category {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-stone);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-card__category {
+  color: var(--color-tech-dim);
+}
+
+.lore-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+  color: var(--color-ink);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-card__title {
+  color: var(--color-starlight);
+}
+
+.lore-card__summary {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  font-style: italic;
+  line-height: 1.7;
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .lore-card__summary {
+  color: var(--color-starlight-dim);
+}
+
+/* ─── MODAL ──────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 15, 0, 0.85);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+body.cave-mode .modal-overlay {
+  background: rgba(4, 2, 10, 0.92);
+}
+
+.modal-box {
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-8) var(--space-8) var(--space-10);
+  position: relative;
+  animation: scaleIn 0.25s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-lg);
+  color: var(--color-stone);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.modal-close:hover {
+  color: var(--color-ink);
+  background: rgba(26, 15, 0, 0.08);
+}
+
+body.cave-mode .modal-close {
+  color: var(--color-starlight-dim);
+}
+
+body.cave-mode .modal-close:hover {
+  color: var(--color-tech-glow);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+/* ─── LORE TOOLTIP (inline hover in reader) ──────────────────────────────── */
+.lore-tooltip-panel {
+  position: fixed;
+  right: var(--space-6);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 280px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-6);
+  z-index: var(--z-overlay);
+  animation: slideInLeft 0.3s ease;
+  transition: all var(--transition-med);
+}
+
+.lore-tooltip-panel.hidden {
+  display: none;
+}
+
+/* ─── SEARCH BAR ─────────────────────────────────────────────────────────── */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-gold-dim);
+  background: rgba(242, 232, 213, 0.5);
+  flex: 1;
+  max-width: 360px;
+  transition: all var(--transition-med);
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-gold);
+  background: rgba(242, 232, 213, 0.9);
+}
+
+body.cave-mode .search-bar {
+  background: rgba(0, 229, 255, 0.03);
+  border-color: var(--color-tech-dim);
+}
+
+body.cave-mode .search-bar:focus-within {
+  border-color: var(--color-tech-glow);
+  background: rgba(0, 229, 255, 0.06);
+}
+
+.search-bar input {
+  flex: 1;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+body.cave-mode .search-bar input {
+  color: var(--color-starlight);
+}
+
+.search-bar input::placeholder {
+  color: var(--color-stone-light);
+  font-style: italic;
+}
+
+/* ─── FILTER BUTTONS ─────────────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+  border: 1px solid rgba(107, 101, 96, 0.3);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  color: var(--color-gold);
+  border-color: var(--color-gold-dim);
+  background: rgba(201, 168, 76, 0.08);
+}
+
+body.cave-mode .filter-btn {
+  color: var(--color-starlight-dim);
+  border-color: rgba(74, 127, 165, 0.2);
+}
+
+body.cave-mode .filter-btn:hover,
+body.cave-mode .filter-btn.active {
+  color: var(--color-tech-glow);
+  border-color: var(--color-tech-dim);
+  background: rgba(0, 229, 255, 0.06);
+}
+
+/* ─── DROP CAP ───────────────────────────────────────────────────────────── */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 4em;
+  font-weight: 900;
+  color: var(--color-blood);
+  float: left;
+  line-height: 0.8;
+  margin-right: var(--space-3);
+  margin-top: var(--space-2);
+  padding: var(--space-1);
+  transition: color var(--transition-theme);
+}
+
+body.cave-mode .drop-cap::first-letter {
+  color: var(--color-tech-glow);
+}
+
+/* ─── ORNAMENT DIVIDER ───────────────────────────────────────────────────── */
+.ornament {
+  text-align: center;
+  color: var(--color-gold);
+  font-size: var(--text-xl);
+  letter-spacing: 0.5em;
+  margin: var(--space-8) 0;
+  opacity: 0.7;
+  animation: runeGlow 6s ease-in-out infinite;
+}
+
+body.cave-mode .ornament {
+  color: var(--color-tech-glow);
+}
+
+/* ─── PULL QUOTE ─────────────────────────────────────────────────────────── */
+.pull-quote {
+  border-left: 3px solid var(--color-gold);
+  padding: var(--space-4) var(--space-6);
+  margin: var(--space-8) 0;
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-blood);
+  background: rgba(201, 168, 76, 0.05);
+  transition: border-color var(--transition-theme), color var(--transition-theme);
+}
+
+body.cave-mode .pull-quote {
+  border-color: var(--color-tech-glow);
+  color: var(--color-tech-glow);
+  background: rgba(0, 229, 255, 0.04);
+}
+
+/* ─── TECH PANEL (cave sections) ─────────────────────────────────────────── */
+.tech-panel {
+  background: rgba(0, 20, 25, 0.8);
+  border: 1px solid var(--color-tech-dim);
+  padding: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-tech-glow);
+  margin: var(--space-8) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-panel::before {
+  content: '// CAVE SYSTEM LOG';
+  display: block;
+  color: var(--color-tech-dim);
+  font-size: var(--text-xs);
+  margin-bottom: var(--space-3);
+  letter-spacing: 0.1em;
+}
+
+.tech-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-tech-glow), transparent);
+  animation: cosmicBreath 3s ease-in-out infinite;
+}
+
+/* ─── ROMAN NUMERAL CHAPTER NUMBER ───────────────────────────────────────── */
+.roman-numeral {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.3em;
+  color: var(--color-gold-dim);
+  text-transform: uppercase;
+}
+
+/* ─── NO RESULTS ─────────────────────────────────────────────────────────── */
+.no-results {
+  text-align: center;
+  padding: var(--space-16) var(--space-6);
+  font-style: italic;
+  color: var(--color-stone);
+  font-size: var(--text-lg);
+}
+
+body.cave-mode .no-results {
+  color: var(--color-starlight-dim);
+}
